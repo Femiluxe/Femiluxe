@@ -1,0 +1,6 @@
+{
+  "name": "FEMILUXE Professional Beauty Parlour",
+  "description": "Luxury hair styling, makeup artistry, skin care, nail care, hair color, and bridal beauty services in Gerugambakkam, Chennai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

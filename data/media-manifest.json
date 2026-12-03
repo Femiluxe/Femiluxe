@@ -1,0 +1,67 @@
+{
+  "slots": {
+    "hero": "/src/assets/images/hero_femiluxe_salon_1796315991108.jpg",
+    "bridalMakeup": "/src/assets/images/indian_bridal_south_1796318487371.jpg",
+    "makeup": "/src/assets/images/service_makeup_bridal_1796315991457.jpg",
+    "hairStyling": "/src/assets/images/indian_hair_styling_1796318486596.jpg",
+    "skinCare": "/src/assets/images/indian_skin_care_1796318486268.jpg",
+    "nailArt": "/src/assets/images/service_nail_care_1796315991942.jpg",
+    "hairColour": "/src/assets/images/indian_hair_colour_1796318486720.jpg",
+    "salonInterior": "/src/assets/images/hero_femiluxe_salon_1796315991108.jpg",
+    "aboutUs": "/src/assets/images/hero_femiluxe_salon_1796315991108.jpg",
+    "promotionalBanner": "/src/assets/images/indian_skin_care_1796318486268.jpg"
+  },
+  "gallery": [
+    {
+      "id": "gal-salon-interior",
+      "title": "Illuminated Gold Styling Suite",
+      "category": "Salon Interior",
+      "imageUrl": "/src/assets/images/hero_femiluxe_salon_1796315991108.jpg",
+      "caption": "Private black marble & brushed gold styling stations at FEMILUXE."
+    },
+    {
+      "id": "gal-bridal-look",
+      "title": "South Indian Bridal Elegance",
+      "category": "Bridal Looks",
+      "imageUrl": "/src/assets/images/indian_bridal_south_1796318487371.jpg",
+      "caption": "Traditional temple jewellery, jasmine braid & luminous bridal makeup."
+    },
+    {
+      "id": "gal-hair-waves",
+      "title": "Sculpted Signature Waves",
+      "category": "Hair Styling",
+      "imageUrl": "/src/assets/images/indian_hair_styling_1796318486596.jpg",
+      "caption": "Luminous volume and sleek golden-pin editorial hair finishing."
+    },
+    {
+      "id": "gal-skin-ritual",
+      "title": "Botanical Glow Facial",
+      "category": "Skin Care",
+      "imageUrl": "/src/assets/images/indian_skin_care_1796318486268.jpg",
+      "caption": "Calm candlelit skin therapy for restored hydration and luminosity."
+    },
+    {
+      "id": "gal-nail-art",
+      "title": "24K Gold Foil Manicure",
+      "category": "Nail Art",
+      "imageUrl": "/src/assets/images/service_nail_care_1796315991942.jpg",
+      "caption": "Pearl-finish manicure elevated with hand-placed metallic gold accents."
+    },
+    {
+      "id": "gal-makeup-artistry",
+      "title": "Royal Occasion Makeup",
+      "category": "Makeup",
+      "imageUrl": "/src/assets/images/service_makeup_bridal_1796315991457.jpg",
+      "caption": "Soft-focus luminous complexion and golden shimmer eye detailing."
+    }
+  ],
+  "team": [
+    {
+      "id": "team-studio-specialists",
+      "name": "FEMILUXE Beauty Specialists",
+      "role": "Bridal, Hair & Skin Care Team",
+      "imageUrl": "/src/assets/images/indian_salon_team_1796318487941.jpg"
+    }
+  ],
+  "updatedAt": "2026-12-03T17:26:29.424Z"
+}
