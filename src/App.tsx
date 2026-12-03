@@ -112,8 +112,6 @@ export default function App() {
         <AboutSection
           onBookAppointment={() => scrollToAppointment()}
           aboutImageUrl={getSlotUrl('aboutUs')}
-          salonInteriorUrl={getSlotUrl('salonInterior')}
-          team={manifest.team}
         />
         <OffersSection
           onBookAppointment={() => scrollToAppointment()}

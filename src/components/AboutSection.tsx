@@ -6,33 +6,24 @@ import {
   BUSINESS_INFO,
   getGeneralWhatsAppUrl,
 } from '../config/salonData';
-import { isSafeMediaUrl, type TeamRecord } from '../utils/imageOptimizer';
+import { isSafeMediaUrl } from '../utils/imageOptimizer';
 
 interface AboutSectionProps {
   onBookAppointment: () => void;
   aboutImageUrl: string | null;
-  salonInteriorUrl: string | null;
-  team: TeamRecord[];
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({
   onBookAppointment,
   aboutImageUrl,
-  salonInteriorUrl,
-  team,
 }) => {
   const [imgError, setImgError] = useState(false);
-  const [interiorImgError, setInteriorImgError] = useState(false);
   const [isStoryModalOpen, setIsStoryModalOpen] = useState(false);
   const [showMoreMobile, setShowMoreMobile] = useState(false);
 
   useEffect(() => {
     setImgError(false);
   }, [aboutImageUrl]);
-
-  useEffect(() => {
-    setInteriorImgError(false);
-  }, [salonInteriorUrl]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -45,8 +36,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   }, [isStoryModalOpen]);
 
   const hasAboutImage = isSafeMediaUrl(aboutImageUrl) && !imgError;
-  const hasInteriorImage = isSafeMediaUrl(salonInteriorUrl) && !interiorImgError;
-  const visibleTeam = team.filter((member) => isSafeMediaUrl(member.imageUrl));
 
   return (
     <section
@@ -181,90 +170,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </motion.div>
         </div>
 
-        {/* Studio Interior & Team Showcase (always visible on md+, revealed via Read More on mobile) */}
-        {(visibleTeam.length > 0 || hasInteriorImage) && (
-          <div
-            className={`${
-              showMoreMobile ? 'grid' : 'hidden md:grid'
-            } mt-8 pt-8 sm:mt-14 sm:pt-12 border-t border-[#D4AF37]/20 grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start`}
-          >
-            {hasInteriorImage && (
-              <div
-                className={
-                  visibleTeam.length > 0 ? 'lg:col-span-5' : 'lg:col-span-6'
-                }
-              >
-                <p className="font-sans text-[11px] font-semibold tracking-[0.22em] uppercase text-[#D4AF37] mb-3">
-                  Salon Interior
-                </p>
-                <div className="border border-[#D4AF37]/25 bg-[#080808] overflow-hidden">
-                  <div className="aspect-[4/3] w-full overflow-hidden">
-                    <img
-                      src={salonInteriorUrl!}
-                      alt="FEMILUXE hygienic salon interior and private styling spaces"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      onError={() => setInteriorImgError(true)}
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                  <div className="p-4 border-t border-[#D4AF37]/20 flex items-center justify-between gap-3">
-                    <span className="font-serif text-base font-semibold text-[#FFFFFF]">
-                      FEMILUXE Studio Ambience
-                    </span>
-                    <span className="font-sans text-xs text-[#D4AF37]">
-                      Gerugambakkam
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {visibleTeam.length > 0 && (
-              <div
-                className={
-                  hasInteriorImage ? 'lg:col-span-7' : 'lg:col-span-12'
-                }
-              >
-                <p className="font-sans text-[11px] font-semibold tracking-[0.22em] uppercase text-[#D4AF37] mb-3">
-                  Our Team
-                </p>
-                <div
-                  className={`grid grid-cols-1 sm:grid-cols-2 ${
-                    visibleTeam.length >= 3 && !hasInteriorImage
-                      ? 'lg:grid-cols-3'
-                      : ''
-                  } gap-6`}
-                >
-                  {visibleTeam.map((member) => (
-                    <div
-                      key={member.id}
-                      className="border border-[#D4AF37]/25 bg-[#080808] overflow-hidden"
-                    >
-                      <div className="aspect-[4/3] w-full overflow-hidden">
-                        <img
-                          src={member.imageUrl!}
-                          alt={`${member.name} — ${member.role}`}
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                      <div className="p-4 border-t border-[#D4AF37]/20">
-                        <h3 className="font-serif text-base font-semibold text-[#FFFFFF]">
-                          {member.name}
-                        </h3>
-                        <p className="font-sans text-xs text-[#D4AF37] mt-0.5">
-                          {member.role}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Brand Philosophy & Hygiene Modal */}
